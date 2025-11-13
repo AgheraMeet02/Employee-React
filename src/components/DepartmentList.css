@@ -1,0 +1,499 @@
+/* DepartmentList.css - Exceptional Design */
+
+.department-list {
+  max-width: 950px;
+  margin: 50px auto;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 120, 215, 0.15),
+              0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 35px 30px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 120, 215, 0.1);
+  animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Decorative gradient border */
+.department-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0078d7, #00c9ff, #0078d7);
+  background-size: 200% 100%;
+  animation: gradientSlide 3s ease infinite;
+}
+
+@keyframes gradientSlide {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 0%;
+  }
+}
+
+/* Subtle background pattern */
+.department-list::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 120, 215, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 201, 255, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.department-list:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 120, 215, 0.2),
+              0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.department-list h3 {
+  text-align: center;
+  background: linear-gradient(135deg, #0078d7 0%, #005fa3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+  animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative icon */
+.department-list h3::before {
+  content: '🏢';
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Table container with scroll */
+.department-table-container {
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.department-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.department-table thead {
+  background: linear-gradient(135deg, #0078d7 0%, #005fa3 100%);
+  position: relative;
+}
+
+.department-table thead::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+}
+
+.department-table th {
+  background: transparent;
+  color: #fff;
+  padding: 16px 18px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.department-table th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.department-table tbody tr {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInRow 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.department-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.department-table tbody tr:nth-child(2) { animation-delay: 0.15s; }
+.department-table tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.department-table tbody tr:nth-child(4) { animation-delay: 0.25s; }
+.department-table tbody tr:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes slideInRow {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.department-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #1f2937;
+  font-size: 0.95rem;
+  background: white;
+  transition: background 0.3s ease;
+}
+
+.department-table tbody tr:hover {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  transform: translateX(4px);
+  box-shadow: -4px 0 0 0 #0078d7;
+}
+
+.department-table tbody tr:hover td {
+  background: transparent;
+}
+
+.department-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Alternating row colors (subtle) */
+.department-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.department-table tbody tr:nth-child(even):hover td {
+  background: transparent;
+}
+
+/* Action buttons container */
+.department-table td:last-child {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: none;
+}
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+  color: #000;
+  margin-right: 0;
+}
+
+.btn-edit::before {
+  margin-right: 6px;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, #ffb300 0%, #ffa000 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+}
+
+.btn-edit:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.btn-delete::before {
+  margin-right: 6px;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+}
+
+.btn-delete:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Ripple effect for buttons */
+.btn-edit::after,
+.btn-delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.btn-edit:active::after,
+.btn-delete:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+}
+
+.no-data {
+  text-align: center;
+  color: #6b7280;
+  padding: 60px 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.no-data::before {
+  content: '📭';
+  display: block;
+  font-size: 4rem;
+  margin-bottom: 15px;
+  opacity: 0.5;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Loading state (optional) */
+.department-table.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.department-table.loading tbody tr {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .department-list {
+    margin: 20px 15px;
+    padding: 25px 20px;
+  }
+
+  .department-list h3 {
+    font-size: 1.6rem;
+  }
+
+  .department-table th,
+  .department-table td {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .btn-edit::before,
+  .btn-delete::before {
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .department-table th,
+  .department-table td {
+    padding: 10px 8px;
+  }
+
+  .btn-edit::before,
+  .btn-delete::before {
+    display: none;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    padding: 6px 10px;
+  }
+}
+
+/* Accessibility */
+.btn-edit:focus-visible,
+.btn-delete:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+
+.department-table tbody tr:focus-within {
+  outline: 2px solid #0078d7;
+  outline-offset: -2px;
+}
+
+/* Smooth scrollbar for table */
+.department-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.department-table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.department-table-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0078d7, #005fa3);
+  border-radius: 4px;
+}
+
+.department-table-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #005fa3, #004578);
+}
+
+/* Badge/Count indicator (optional) */
+.department-list h3::after {
+  content: attr(data-count);
+  display: inline-block;
+  margin-left: 12px;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.department-header {
+  display: flex;
+  justify-content: space-between; /* title left, button right */
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.department-header h3 {
+  margin: 0;
+  color: #0078d7;
+  font-size: 1.8rem;
+}
+
+.btn-add {
+  background-color: #28a745;
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
